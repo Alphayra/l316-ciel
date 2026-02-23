@@ -18,7 +18,12 @@
                 <li><a href="/payment">Méthodes de payment</a></li>
                 <li><a href="/transaction">Transactions</a></li>
                 <li><a href="/category">Catégories</a></li>
-                <li><a href="/login">Se connecter</a></li>
+                {% if app.user %}
+                    <li><a href="/admin">dashboard</a></li>
+                    <li><a href="{{ logout_path() }}">Logout</a></li>
+                {% else %}
+                    <li><a href="/login">Se connecter</a></li>
+                {% endif %}
             </ul>
         </nav>
         {% block body %}{% endblock %}
